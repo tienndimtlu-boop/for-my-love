@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bâyyy bì ơiii ♡</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #fff7fa, #ffe8f0);
+    color: #5b3b45;
+  }
+
+  .card {
+    width: min(90vw, 620px);
+    padding: 42px 28px;
+    text-align: center;
+    background: rgba(255,255,255,.72);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(120, 70, 90, .12);
+    backdrop-filter: blur(10px);
+    animation: appear .9s ease;
+  }
+
+  h1 {
+    margin: 0 0 22px;
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 8vw, 62px);
+    font-weight: 600;
+    color: #a6506b;
+  }
+
+  p {
+    margin: 0 auto 12px;
+    line-height: 1.75;
+    font-size: clamp(18px, 4vw, 23px);
+  }
+
+  .cute {
+    margin-top: 22px;
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 700;
+    color: #b94f70;
+  }
+
+  .question {
+    margin-top: 28px;
+    font-size: clamp(19px, 4vw, 24px);
+  }
+
+  .buttons {
+    position: relative;
+    height: 90px;
+    margin-top: 18px;
+  }
+
+  button {
+    border: none;
+    border-radius: 999px;
+    padding: 14px 24px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform .15s ease, left .2s ease, top .2s ease;
+    user-select: none;
+  }
+
+  #yes {
+    background: #bc5b78;
+    color: white;
+    box-shadow: 0 8px 22px rgba(188,91,120,.25);
+  }
+
+  #yes:hover {
+    transform: translateY(-2px) scale(1.03);
+  }
+
+  #no {
+    background: white;
+    color: #8d6772;
+    margin-left: 10px;
+    border: 1px solid #f0d8df;
+    position: relative;
+    z-index: 999;
+  }
+
+  #reply {
+    min-height: 26px;
+    margin-top: 5px;
+    color: #a66c7d;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .final {
+    display: none;
+  }
+
+  .final h2 {
+    font-family: Georgia, serif;
+    color: #a6506b;
+    font-size: clamp(34px, 8vw, 56px);
+    margin-bottom: 16px;
+  }
+
+  .final p {
+    font-size: clamp(20px, 4vw, 26px);
+  }
+
+  .heart {
+    position: fixed;
+    pointer-events: none;
+    animation: float 4.5s linear forwards;
+    font-size: 20px;
+  }
+
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(18px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes float {
+    0% { opacity: 0; transform: translateY(0) scale(.7); }
+    15% { opacity: .75; }
+    100% { opacity: 0; transform: translateY(-100vh) rotate(20deg) scale(1.2); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div id="main">
+    <h1>Bâyyy bì ơiiii 🥺</h1>
+
+    <p>Ngừi gì đâuuu mà</p>
+    <div class="cute">xinh thíiii là xinhhhh 😭</div>
+
+    <p style="margin-top:24px;">
+      Nhìn một cái là thấy vui,<br>
+      nhìn thêm cái nữa là thấy nhớ.
+    </p>
+
+    <p style="margin-top:18px;">
+      Mà ngừi xinh ơiii...
+    </p>
+
+    <div class="question"><strong>hết dỗi chưaaa 🥺</strong></div>
+
+    <div class="buttons">
+      <button id="yes">Dạaa 🥺</button>
+      <button id="no">Hônggg 😤</button>
+    </div>
+
+    <div id="reply"></div>
+  </div>
+
+  <div id="final" class="final">
+    <h2>Hehe, biết ngay màaa 🥰</h2>
+    <p>
+      Lại đây bâyyy bì<br>
+      ôm cái nàooo 🫂❤️
+    </p>
+  </div>
+
+</div>
+
+<script>
+  const no = document.getElementById("no");
+  const yes = document.getElementById("yes");
+  const reply = document.getElementById("reply");
+  const main = document.getElementById("main");
+  const final = document.getElementById("final");
+
+  const lines = [
+    "Ơ kìa 🥺",
+    "Em chắc chưaaa",
+    "Suy nghĩ lại nèee",
+    "Bâyyy bì xin một cơ hội 🥺",
+    "Thui màaa 😭",
+    "Một cái gật đầu thui cũng được",
+    "Hông cho chọn cái này đâuuu",
+    "Nút này bị lỗi gòi, bấm nút kia điii 😝"
+  ];
+
+  let count = 0;
+
+  function moveNo(e) {
+    if (e) e.preventDefault();
+
+    const padding = 20;
+    const maxX = window.innerWidth - no.offsetWidth - padding;
+    const maxY = window.innerHeight - no.offsetHeight - padding;
+
+    // Đảm bảo toạ độ luôn nằm gọn trong khung nhìn màn hình
+    const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+    const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+    no.style.position = "fixed";
+    no.style.left = `${randomX}px`;
+    no.style.top = `${randomY}px`;
+
+    reply.textContent = lines[count % lines.length];
+    count++;
+  }
+
+  // Chạy khi click chuột, chạm màn hình điện thoại hoặc rê chuột vào
+  no.addEventListener("click", moveNo);
+  no.addEventListener("touchstart", moveNo, { passive: false });
+  no.addEventListener("mouseenter", moveNo);
+
+  // Xử lý khi nhấn nút đồng ý
+  yes.addEventListener("click", () => {
+    main.style.display = "none";
+    no.style.display = "none"; // Ẩn nút "Hông" khi đã đồng ý
+    final.style.display = "block";
+
+    for (let i = 0; i < 35; i++) {
+      setTimeout(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = Math.random() > .5 ? "♡" : "♥";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.bottom = "-20px";
+        h.style.animationDuration = (3.5 + Math.random() * 2.5) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6500);
+      }, i * 80);
+    }
+  });
+</script>
+</body>
+</html>
